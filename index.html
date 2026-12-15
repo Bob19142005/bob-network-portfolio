@@ -5,21 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Bob Adly Pierre | Network & IT Portfolio</title>
+    <meta name="description" content="Bob Adly Pierre — IT Systems student building a physical Cisco homelab. Projects in VLANs, OSPF routing, ACLs, NAT and network security.">
+    <meta name="author" content="Bob Adly Pierre">
+    <meta name="theme-color" content="#07111f">
+    <link rel="canonical" href="https://bob19142005.github.io/bob-network-portfolio/">
+
+    <!-- Social sharing previews (LinkedIn, Discord, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Bob Adly Pierre | Network & IT Portfolio">
+    <meta property="og:description" content="Cisco homelab, VLANs, OSPF and network security projects.">
+    <meta property="og:url" content="https://bob19142005.github.io/bob-network-portfolio/">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307111f'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='800' font-size='20' text-anchor='middle' fill='%2300b8ff'%3EB%3C/text%3E%3C/svg%3E">
 
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 
 <body>
 
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <!-- NAVIGATION -->
     <header>
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Main">
 
-            <a href="#home" class="logo">
+            <a href="#home" class="logo" aria-label="Bob, back to top">
                 BOB<span>.</span>
             </a>
 
-            <ul class="nav-links">
+            <button class="nav-toggle" type="button"
+                    aria-controls="nav-links" aria-expanded="false"
+                    aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
                 <li><a href="#about">About</a></li>
                 <li><a href="#homelab">Homelab</a></li>
                 <li><a href="#projects">Projects</a></li>
@@ -31,6 +53,8 @@
     </header>
 
 
+    <main id="main">
+
     <!-- HOME -->
     <section id="home" class="hero">
 
@@ -40,7 +64,7 @@
 
             <h1>
                 Hi, I'm Bob.<br>
-                I Build & Configure<br>
+                I Build &amp; Configure<br>
                 <span>Real Networks.</span>
             </h1>
 
@@ -58,7 +82,7 @@
                 </a>
 
                 <a href="https://github.com/Bob19142005"
-                   target="_blank"
+                   target="_blank" rel="noopener noreferrer"
                    class="btn secondary">
                     GitHub
                 </a>
@@ -69,24 +93,19 @@
 
 
         <!-- NETWORK VISUAL -->
-        <div class="network-animation">
+        <div class="network-animation" role="img"
+             aria-label="Topology: router R1 connected to switch SW1, which connects PC1, PC2 and a server">
 
-            <div class="router">
-                R1
-            </div>
+            <div class="router">R1</div>
 
             <div class="line"></div>
 
-            <div class="switch">
-                SW1
-            </div>
+            <div class="switch">SW1</div>
 
             <div class="devices">
-
                 <div>PC1</div>
                 <div>PC2</div>
                 <div>SRV</div>
-
             </div>
 
         </div>
@@ -95,7 +114,7 @@
 
 
     <!-- ABOUT -->
-    <section id="about" class="section">
+    <section id="about" class="section reveal">
 
         <p class="section-tag">ABOUT ME</p>
 
@@ -117,7 +136,7 @@
 
 
     <!-- CISCO HOMELAB -->
-    <section id="homelab" class="section homelab-section">
+    <section id="homelab" class="section homelab-section reveal">
 
         <div class="homelab-content">
 
@@ -163,9 +182,16 @@
         <div class="homelab-image">
 
             <img
-                src="images/homelab.jpg"
+                src="images/homelab.jpeg"
                 alt="Bob's physical Cisco networking homelab"
+                width="1200" height="1600"
+                loading="lazy" decoding="async"
             >
+
+            <!-- Shown automatically if the photo is missing -->
+            <div class="homelab-placeholder" aria-hidden="true">
+                <span>[ Cisco homelab photo ]</span>
+            </div>
 
         </div>
 
@@ -173,7 +199,7 @@
 
 
     <!-- PROJECTS -->
-    <section id="projects" class="section projects-section">
+    <section id="projects" class="section projects-section reveal">
 
         <p class="section-tag">NETWORK PROJECTS</p>
 
@@ -184,7 +210,6 @@
 
 
         <div class="project-grid">
-
 
             <!-- PROJECT 01 -->
             <article class="project-card">
@@ -205,7 +230,8 @@
                 </div>
 
                 <a href="https://github.com/Bob19142005"
-                   target="_blank">
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="View project: Cisco Homelab Setup">
                     View Project →
                 </a>
 
@@ -217,7 +243,7 @@
 
                 <span class="project-number">02</span>
 
-                <h3>VLAN & Trunking</h3>
+                <h3>VLAN &amp; Trunking</h3>
 
                 <p>
                     Network segmentation using VLANs and
@@ -231,7 +257,8 @@
                 </div>
 
                 <a href="https://github.com/Bob19142005"
-                   target="_blank">
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="View project: VLAN and Trunking">
                     View Project →
                 </a>
 
@@ -257,7 +284,8 @@
                 </div>
 
                 <a href="https://github.com/Bob19142005"
-                   target="_blank">
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="View project: OSPF Routing">
                     View Project →
                 </a>
 
@@ -283,7 +311,8 @@
                 </div>
 
                 <a href="https://github.com/Bob19142005"
-                   target="_blank">
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="View project: Network Security">
                     View Project →
                 </a>
 
@@ -295,7 +324,7 @@
 
 
     <!-- SKILLS -->
-    <section id="skills" class="section">
+    <section id="skills" class="section reveal">
 
         <p class="section-tag">TECHNICAL SKILLS</p>
 
@@ -304,28 +333,26 @@
             <span>Working With</span>
         </h2>
 
-        <div class="skills-grid">
-
-            <span>Cisco IOS</span>
-            <span>Routing</span>
-            <span>Switching</span>
-            <span>VLANs</span>
-            <span>OSPF</span>
-            <span>IPv4 / IPv6</span>
-            <span>DHCP</span>
-            <span>NAT / PAT</span>
-            <span>ACL</span>
-            <span>SSH</span>
-            <span>Packet Tracer</span>
-            <span>GNS3</span>
-
-        </div>
+        <ul class="skills-grid">
+            <li>Cisco IOS</li>
+            <li>Routing</li>
+            <li>Switching</li>
+            <li>VLANs</li>
+            <li>OSPF</li>
+            <li>IPv4 / IPv6</li>
+            <li>DHCP</li>
+            <li>NAT / PAT</li>
+            <li>ACL</li>
+            <li>SSH</li>
+            <li>Packet Tracer</li>
+            <li>GNS3</li>
+        </ul>
 
     </section>
 
 
     <!-- CONTACT -->
-    <section id="contact" class="section contact-section">
+    <section id="contact" class="section contact-section reveal">
 
         <p class="section-tag">CONTACT</p>
 
@@ -343,12 +370,13 @@
         <div class="contact-links">
 
             <a href="https://github.com/Bob19142005"
-               target="_blank">
+               target="_blank" rel="noopener noreferrer">
                 GitHub
             </a>
 
-            <a href="#"
-               target="_blank">
+            <!-- TODO: put your LinkedIn profile URL in href, then remove the "hidden" attribute -->
+            <a href="https://www.linkedin.com/in/YOUR-PROFILE"
+               target="_blank" rel="noopener noreferrer" hidden>
                 LinkedIn
             </a>
 
@@ -356,12 +384,14 @@
 
     </section>
 
+    </main>
+
 
     <!-- FOOTER -->
     <footer>
 
         <p>
-            © 2026 Bob Adly Pierre
+            © <span id="year">2026</span> Bob Adly Pierre
         </p>
 
         <p>
@@ -369,9 +399,6 @@
         </p>
 
     </footer>
-
-
-    <script src="js/script.js"></script>
 
 </body>
 </html>
