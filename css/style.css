@@ -16,10 +16,11 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* keep headings clear of the sticky nav */
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     background-color: #07111f;
     color: #ffffff;
     line-height: 1.6;
@@ -113,7 +114,8 @@ header {
     transition: 0.3s;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
     color: var(--primary);
 }
 
@@ -623,6 +625,8 @@ header {
 ======================================== */
 
 .skills-grid {
+    list-style: none;
+
     display: flex;
 
     flex-wrap: wrap;
@@ -630,7 +634,7 @@ header {
     gap: 12px;
 }
 
-.skills-grid span {
+.skills-grid li {
     background: var(--background-light);
 
     border: 1px solid #223750;
@@ -644,7 +648,7 @@ header {
     transition: all 0.3s ease;
 }
 
-.skills-grid span:hover {
+.skills-grid li:hover {
     border-color: var(--primary);
 
     color: var(--primary);
@@ -724,6 +728,165 @@ footer {
     color: #6f8195;
 
     font-size: 13px;
+}
+
+
+/* ========================================
+   MOBILE MENU BUTTON
+======================================== */
+
+.nav-toggle {
+    display: none;
+
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 10px;
+
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+.nav-toggle span {
+    display: block;
+
+    height: 2px;
+
+    background: var(--text);
+
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.skip-link {
+    position: absolute;
+    left: 10px;
+    top: -60px;
+    z-index: 2000;
+
+    padding: 10px 16px;
+
+    background: var(--primary);
+    color: #04101c;
+
+    font-weight: bold;
+
+    border-radius: 6px;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   HOMELAB PHOTO PLACEHOLDER
+======================================== */
+
+.homelab-placeholder {
+    display: none;
+}
+
+.homelab-image.no-photo img {
+    display: none;
+}
+
+.homelab-image.no-photo .homelab-placeholder {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    aspect-ratio: 4 / 3;
+
+    border: 1px dashed #2a4562;
+    border-radius: 12px;
+
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #0a1726 0 12px,
+            #0c1b2c 12px 24px
+        );
+
+    color: #5f7a96;
+
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+
+/* ========================================
+   SCROLL REVEAL
+======================================== */
+
+.js-reveal .reveal {
+    opacity: 0;
+
+    transform: translateY(30px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.js-reveal .reveal.visible {
+    opacity: 1;
+
+    transform: none;
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .js-reveal .reveal {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 
@@ -810,10 +973,37 @@ footer {
     }
 
 
-    /* Hide menu on small screen */
+    /* Collapsible menu on small screens */
+
+    .nav-toggle {
+        display: flex;
+    }
 
     .nav-links {
         display: none;
+
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        flex-direction: column;
+        gap: 0;
+
+        background: rgba(7, 17, 31, 0.98);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+
+        padding: 16px 20px;
+
+        font-size: 16px;
     }
 
 
