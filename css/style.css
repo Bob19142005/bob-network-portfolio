@@ -1096,3 +1096,79 @@ button:focus-visible {
             35px 15px;
     }
 }
+
+/* ========================================
+   PROJECT CATEGORIES & STATUS
+======================================== */
+
+.projects-intro {
+    color: var(--text-secondary);
+    margin: -10px 0 45px;
+}
+
+.projects-intro a {
+    color: var(--primary);
+}
+
+.project-category + .project-category {
+    margin-top: 60px;
+}
+
+.category-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    margin-bottom: 25px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.category-title span {
+    color: var(--primary);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.project-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.project-meta .project-number {
+    margin-bottom: 0;
+}
+
+.project-status {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid;
+}
+
+.project-status.done {
+    color: #4ade80;
+    border-color: rgba(74, 222, 128, 0.4);
+    background: rgba(74, 222, 128, 0.08);
+}
+
+.project-status.progress {
+    color: #fbbf24;
+    border-color: rgba(251, 191, 36, 0.4);
+    background: rgba(251, 191, 36, 0.08);
+}
+
+.project-status.planned {
+    color: var(--text-secondary);
+    border-color: var(--border);
+}
+
+.project-soon {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-style: italic;
+}
