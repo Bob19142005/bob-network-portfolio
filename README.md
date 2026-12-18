@@ -1,436 +1,141 @@
-# 🌐 Network Engineering Portfolio
+# 🌐 Bob Adly Pierre — Network & IT Portfolio
 
 ![Network Engineering](https://img.shields.io/badge/Network-Engineering-00b8ff?style=for-the-badge)
 ![Cisco](https://img.shields.io/badge/Cisco-Homelab-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white)
 ![CCNA](https://img.shields.io/badge/CCNA-In%20Progress-orange?style=for-the-badge)
 ![GitHub Pages](https://img.shields.io/badge/GitHub-Pages-black?style=for-the-badge&logo=github)
 
+👉 **Live portfolio: [bob19142005.github.io/bob-network-portfolio](https://bob19142005.github.io/bob-network-portfolio/)**
+
+---
+
 ## 👋 About Me
 
-# 👨‍💻 Bob Adly Pierre | Network Engineering Portfolio
+I'm **Bob Adly Pierre**, an IT Systems student at **Collège Boréal**, focused on
+**network engineering, IT infrastructure and cybersecurity**.
 
-Welcome to my networking portfolio!
+I learn by building: I run a **physical Cisco homelab**, practise in Packet Tracer and
+Hyper-V, and document every lab I complete. I'm currently preparing for the **Cisco CCNA**.
 
-I am an **IT Systems student at Collège Boréal** with a strong interest in
-**Network Engineering, IT Infrastructure, and Cybersecurity**.
-
-This portfolio documents my hands-on networking projects and the technical
-skills I am developing through labs, personal projects, and my CCNA studies.
+This repository holds the source of my portfolio website and a record of my progress.
 
 ---
 
-## 🎥 Introduction
+## 🎥 Introduction Video
 
-Welcome to my Network Engineering portfolio.
+A 5-minute introduction: who I am, my physical Cisco homelab and the commands I use to verify a network.
 
-In this portfolio, I demonstrate practical networking skills through
-hands-on projects involving Cisco routers, switches, routing protocols,
-network troubleshooting, and infrastructure configuration.
+<p align="center">
+  <a href="video/intro.mp4">
+    <img src="images/video-thumbnail.jpg" width="600" alt="Watch Bob's introduction video">
+  </a>
+</p>
 
-<!-- Add your introduction video link here -->
-
-## 🎥 Network Engineer Introduction
-
-
-🎬 [Watch my Network Engineer Introduction](Professional_cinematic_portfolio_introduction__Preserve_the_man_s_identity__face__hairstyle__skin_to.mp4)
----
-
-## 🌐 Networking Skills
-
-- Cisco Routing & Switching
-- OSPF
-- VLANs
-- Trunking
-- IPv4 Addressing
-- Subnetting
-- Static Routing
-- Inter-VLAN Routing
-- NAT
-- DHCP
-- Network Troubleshooting
-- Cisco Packet Tracer
-- GNS3
-- Windows Server
-- Active Directory
+<p align="center">▶️ <a href="video/intro.mp4"><strong>Watch the introduction video</strong></a></p>
 
 ---
 
-## 🧪 Featured Project — OSPF Homelab
+## 🖧 My Cisco Homelab
 
-This project demonstrates the implementation of **OSPF (Open Shortest Path First)**
-in a Cisco networking environment.
+Rather than working only in simulators, I configure, test and troubleshoot on real Cisco hardware.
 
-### 🎯 Objectives
+<p align="center">
+  <img src="images/homelab.jpeg" width="600" alt="Bob's physical Cisco homelab">
+</p>
 
-The objectives of this lab are to:
-
-- Configure Cisco routers and switches
-- Assign IPv4 addresses
-- Configure OSPF
-- Advertise networks between routers
-- Verify OSPF neighbors
-- Analyze the routing table
-- Test end-to-end connectivity
-- Troubleshoot routing problems
+| Equipment | Quantity |
+|---|---|
+| Cisco routers | 2 |
+| Cisco Catalyst switches | 2 |
+| Console cables, Ethernet cabling, workstation | — |
 
 ---
 
-## 🔧 Useful Commands
+## 🚀 Projects
+
+### ✅ Completed & documented
+
+| # | Project | What I did | Tools | Link |
+|---|---|---|---|---|
+| 01 | **Cisco Multi-VLAN Network** | Multi-segment network with VLANs, inter-VLAN routing and IP addressing | Packet Tracer, VLAN, Subnetting | [Repo](https://github.com/Bob19142005/Projet) |
+| 02 | **Windows Server 2022 & Hyper-V Lab** | Server VM with static IP, DNS, RDP and connectivity tests | Windows Server, Hyper-V | [Repo](https://github.com/Bob19142005/Projet) |
+| 03 | **Hyper-V VM Inspection** | Checked a VM's state, memory and hardware with PowerShell | Hyper-V, PowerShell | [Lab](https://github.com/Bob19142005/INF1092-201-26E-01/tree/main/6.HyperV/300159437) |
+| 04 | **Static IP & Remote Desktop** | Assigned a static IPv4 address and validated RDP access (port 3389) | IPv4, RDP | [Lab](https://github.com/Bob19142005/INF1092-201-26E-01/tree/main/7.IPconfig/300159437) |
+| 05 | **Users, Groups & Permissions** | Automated local users and groups, set folder ACLs (least privilege) | PowerShell, ACL | [Lab](https://github.com/Bob19142005/INF1092-201-26E-01/tree/main/8.Users/300159437) |
+| 06 | **Hyper-V Backup & Restore** | Exported, imported and restarted a VM to validate a backup procedure | Export-VM, Import-VM | [Lab](https://github.com/Bob19142005/INF1092-201-26E-01/tree/main/9.backup/300159437) |
+
+### 🚧 Homelab roadmap
+
+| Lab | Topics | Status |
+|---|---|---|
+| Cisco homelab setup | Cisco IOS, CLI, console | 🚧 In progress |
+| VLANs & 802.1Q trunking | VLAN, trunk links | 📅 Planned |
+| Inter-VLAN routing | Router-on-a-stick | 📅 Planned |
+| Spanning Tree & EtherChannel | STP, LACP, PAgP | 📅 Planned |
+| Static & OSPF routing | Routing table, OSPF neighbours | 📅 Planned |
+| DHCP and NAT / PAT | Network services, address translation | 📅 Planned |
+| ACLs & device security | ACL, SSH, port security | 📅 Planned |
+| **Final: enterprise network** | All of the above combined | 📅 Planned |
+
+---
+
+## 🧰 Skills & Tools
+
+| Area | Technologies |
+|---|---|
+| Networking | TCP/IP, IPv4 / IPv6, subnetting, VLANs, STP |
+| Routing & switching | Static routing, OSPF, trunking, EtherChannel |
+| Network services | DHCP, DNS, NAT / PAT |
+| Security | ACL, SSH, port security, least privilege |
+| Systems | Windows Server 2022, Hyper-V, PowerShell, RDP |
+| Tools | Cisco IOS, Packet Tracer, GNS3, Git & GitHub |
+| Web (this site) | HTML, CSS, JavaScript |
+
+### Cisco verification commands I use
 
 ```bash
 show ip interface brief
 show ip route
 show ip ospf neighbor
-show ip ospf interface brief
+show vlan brief
 show running-config
 ping <destination-ip>
 traceroute <destination-ip>
-
-Hi! I'm **Bob Adly Pierre**, an IT Systems student passionate about:
-
-- 🌐 Network Engineering
-- 🖧 Cisco Technologies
-- 🔐 Cybersecurity
-- 🖥️ IT Infrastructure
-- ⚙️ System Administration
-- 🛠️ Troubleshooting
-
-I created this portfolio to document my practical networking projects and demonstrate the skills I am developing through hands-on labs.
-
-My current focus is building a **physical Cisco homelab** while studying networking technologies and preparing for the **Cisco CCNA**.
-
----
-
-## 🌐 Live Portfolio
-
-You can visit my portfolio here:
-
-👉 **[View My Network Engineering Portfolio](https://Bob19142005.github.io/bob-network-portfolio/)**
-
----
-
-# 🖧 My Cisco Homelab
-
-I am building a physical networking environment using real Cisco equipment.
-
-Instead of only practicing network configurations in simulators, I use physical routers and switches to configure, test, troubleshoot and document networking technologies.
-
-<p align="center">
-  <img src="images/homelab.jpg" width="700" alt="Cisco Physical Homelab">
-</p>
-
-### 🔧 Homelab Equipment
-
-My current lab includes:
-
-- 2 × Cisco Routers
-- 2 × Cisco Catalyst Switches
-- Ethernet cables
-- Console connections
-- Laptop / Workstation
-- Cisco IOS CLI
-
-I also use network simulation and virtualization tools when appropriate.
-
----
-
-# 🎯 Homelab Objectives
-
-The objective of this homelab is to gain practical experience with technologies covered in networking and CCNA studies.
-
-Some of the technologies I plan to configure include:
-
-- IPv4 & IPv6
-- Subnetting
-- VLANs
-- 802.1Q Trunking
-- Inter-VLAN Routing
-- Spanning Tree Protocol
-- EtherChannel
-- Static Routing
-- OSPF
-- DHCP
-- NAT / PAT
-- Access Control Lists
-- SSH
-- Port Security
-- Network Troubleshooting
-
----
-
-# 🚀 Network Projects
-
-## 01 — Cisco Homelab Setup
-
-**Status:** 🚧 In Progress
-
-Building the physical networking environment and preparing Cisco routers and switches for future labs.
-
-### Topics
-
-`Cisco IOS` `CLI` `Hardware` `Console` `Troubleshooting`
-
----
-
-## 02 — VLAN & Trunking
-
-**Status:** 📅 Planned
-
-Create multiple VLANs and configure trunk connections between Cisco switches.
-
-### Topics
-
-`VLAN` `802.1Q` `Switching` `Cisco IOS`
-
----
-
-## 03 — Inter-VLAN Routing
-
-**Status:** 📅 Planned
-
-Configure communication between different VLANs using routing technologies.
-
-### Topics
-
-`Router-on-a-Stick` `VLAN` `Routing` `802.1Q`
-
----
-
-## 04 — Spanning Tree Protocol
-
-**Status:** 📅 Planned
-
-Explore Layer 2 redundancy and understand how STP prevents switching loops.
-
-### Topics
-
-`STP` `Root Bridge` `Layer 2` `Switching`
-
----
-
-## 05 — EtherChannel
-
-**Status:** 📅 Planned
-
-Combine multiple physical interfaces into logical links to improve redundancy and bandwidth.
-
-### Topics
-
-`EtherChannel` `LACP` `PAgP` `Switching`
-
----
-
-## 06 — Static Routing
-
-**Status:** 📅 Planned
-
-Connect multiple networks using manually configured routes.
-
-### Topics
-
-`IPv4` `Routing Table` `Static Routes` `Cisco IOS`
-
----
-
-## 07 — OSPF Dynamic Routing
-
-**Status:** 📅 Planned
-
-Configure OSPF between Cisco routers and verify neighbor relationships and routing tables.
-
-### Verification Commands
-
-```bash
-show ip route
-show ip ospf neighbor
-show ip protocols
-show ip interface brief
 ```
 
-### Topics
+---
 
-`OSPF` `Dynamic Routing` `IPv4` `Cisco IOS`
+## 📚 How I Document Each Lab
+
+1. Objective
+2. Topology (physical or logical)
+3. Equipment and IP addressing plan
+4. Configuration
+5. Verification and test results
+6. Problems encountered and troubleshooting
+7. What I learned
 
 ---
 
-## 08 — DHCP
-
-**Status:** 📅 Planned
-
-Configure automatic IP address assignment for client devices.
-
-### Topics
-
-`DHCP` `IPv4` `Network Services`
-
----
-
-## 09 — NAT & PAT
-
-**Status:** 📅 Planned
-
-Configure Network Address Translation and Port Address Translation.
-
-### Topics
-
-`NAT` `PAT` `IPv4` `Routing`
-
----
-
-## 10 — Access Control Lists
-
-**Status:** 📅 Planned
-
-Control traffic between networks using standard and extended ACLs.
-
-### Topics
-
-`ACL` `Network Security` `Traffic Filtering`
-
----
-
-## 11 — Network Device Security
-
-**Status:** 📅 Planned
-
-Secure network infrastructure using SSH and Layer 2 security features.
-
-### Topics
-
-`SSH` `Port Security` `Passwords` `Cisco IOS`
-
----
-
-## 12 — Enterprise Network Project
-
-**Status:** 📅 Planned
-
-The final project will combine multiple technologies into a complete network infrastructure.
-
-The goal is to integrate:
-
-- VLANs
-- Trunking
-- Inter-VLAN Routing
-- STP
-- EtherChannel
-- OSPF
-- DHCP
-- NAT/PAT
-- ACLs
-- SSH
-- Network Security
-- Troubleshooting
-
----
-
-# 🧰 Technologies & Tools
-
-| Category | Technologies |
-|---|---|
-| Networking | TCP/IP, IPv4, IPv6, VLAN, OSPF, STP |
-| Routing | Static Routing, OSPF |
-| Switching | VLAN, Trunking, STP, EtherChannel |
-| Security | ACL, SSH, Port Security |
-| Cisco | Cisco IOS, Cisco Routers, Catalyst Switches |
-| Simulation | Cisco Packet Tracer, GNS3 |
-| Version Control | Git, GitHub |
-| Web | HTML, CSS, JavaScript |
-
----
-
-# 📁 Repository Structure
+## 📁 Repository Structure
 
 ```text
 bob-network-portfolio/
-│
-├── index.html
-│
-├── README.md
-│
-├── css/
-│   └── style.css
-│
-├── js/
-│   └── script.js
-│
-└── images/
-    └── homelab.jpg
-```
-
-As the project grows, individual networking labs will include documentation, network diagrams, configurations and troubleshooting notes.
-
----
-
-# 📚 Documentation Philosophy
-
-For every major networking project, I plan to document:
-
-1. Project objective
-2. Physical or logical topology
-3. Equipment used
-4. IP addressing plan
-5. Cisco configuration
-6. Verification commands
-7. Testing results
-8. Problems encountered
-9. Troubleshooting process
-10. What I learned
-
-This repository is not only a portfolio — it is also a record of my progress in network engineering.
-
----
-
-# 🎓 Current Learning
-
-I am currently developing my knowledge in:
-
-- Cisco Networking
-- Network Administration
-- Routing & Switching
-- Cybersecurity
-- IT Infrastructure
-- Network Troubleshooting
-
-I am also working toward strengthening my practical skills through physical labs and CCNA-focused projects.
-
----
-
-# 🔗 Connect With Me
-
-### GitHub
-
-[github.com/Bob19142005](https://github.com/Bob19142005)
-
-### Portfolio
-
-[Bob19142005.github.io/bob-network-portfolio](https://Bob19142005.github.io/bob-network-portfolio/)
-
----
-
-## 📈 Project Progress
-
-```text
-Cisco Homelab Setup        ██████████  Started
-VLAN & Trunking            ░░░░░░░░░░  Planned
-Inter-VLAN Routing         ░░░░░░░░░░  Planned
-STP                        ░░░░░░░░░░  Planned
-EtherChannel               ░░░░░░░░░░  Planned
-Static Routing             ░░░░░░░░░░  Planned
-OSPF                       ░░░░░░░░░░  Planned
-DHCP                       ░░░░░░░░░░  Planned
-NAT / PAT                  ░░░░░░░░░░  Planned
-ACL                        ░░░░░░░░░░  Planned
-Network Security           ░░░░░░░░░░  Planned
-Enterprise Network         ░░░░░░░░░░  Planned
+├── index.html      # Portfolio page
+├── css/style.css   # Styles
+├── js/script.js    # Menu and scroll animations
+├── images/         # Homelab photo
+└── video/          # Introduction video
 ```
 
 ---
 
-<p align="center">
-  <strong>Building Networks • Learning by Doing • Documenting the Journey</strong>
-</p>
+## 🔗 Contact
+
+- **Portfolio:** [bob19142005.github.io/bob-network-portfolio](https://bob19142005.github.io/bob-network-portfolio/)
+- **GitHub:** [github.com/Bob19142005](https://github.com/Bob19142005)
 
 <p align="center">
+  <strong>Building networks • Learning by doing • Documenting the journey</strong><br>
   © 2026 Bob Adly Pierre
 </p>
