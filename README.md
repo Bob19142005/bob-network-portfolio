@@ -63,6 +63,10 @@ Rather than working only in simulators, I configure, test and troubleshoot on re
 | 04 | **Static IP & Remote Desktop** | Assigned a static IPv4 address and validated RDP access (port 3389) | IPv4, RDP | [Lab](https://github.com/Bob19142005/INF1092-201-26E-01/tree/main/7.IPconfig/300159437) |
 | 05 | **Users, Groups & Permissions** | Automated local users and groups, set folder ACLs (least privilege) | PowerShell, ACL | [Lab](https://github.com/Bob19142005/INF1092-201-26E-01/tree/main/8.Users/300159437) |
 | 06 | **Hyper-V Backup & Restore** | Exported, imported and restarted a VM to validate a backup procedure | Export-VM, Import-VM | [Lab](https://github.com/Bob19142005/INF1092-201-26E-01/tree/main/9.backup/300159437) |
+| 07 | **Windows Server 2022 on a Physical Server** | Installed Windows Server 2022 Datacenter on a rack server, then set the server name and a static IP | Windows Server, BIOS/UEFI | [Lab](https://github.com/Bob19142005/INF1092-201-26E-01/tree/main/4.Windows/300159437) |
+| 08 | **NVMe 1 TB Drive Installation** | Installed an NVMe drive, checked detection in BIOS/UEFI, then initialized, formatted and tested the volume | NVMe, Disk Management | [Lab](https://github.com/Bob19142005/INF1092-201-26E-01/tree/main/5.NVMe/300159437) |
+| 09 | **HP ProLiant DL360 G6 Preparation** | Created a bootable Ubuntu USB drive with Rufus and connected the server's power and VGA cabling | Rufus, HP ProLiant | [Lab](https://github.com/Bob19142005/INF1092-201-26E-01/tree/main/3.IaC/300159437) |
+| 10 | **Git & GitHub Basics** | First shared repository with a classmate: commits, pushes and collaboration | Git, GitHub | [Repo](https://github.com/Bob19142005/HelloGit) |
 
 ### 🚧 Homelab roadmap
 
