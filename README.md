@@ -26,12 +26,12 @@ This repository holds the source of my portfolio website and a record of my prog
 A 5-minute introduction: who I am, my physical Cisco homelab and the commands I use to verify a network.
 
 <p align="center">
-  <a href="video/intro.mp4">
+  <a href="https://bob19142005.github.io/bob-network-portfolio/video/intro.mp4">
     <img src="images/video-thumbnail.jpg" width="600" alt="Watch Bob's introduction video">
   </a>
 </p>
 
-<p align="center">▶️ <a href="video/intro.mp4"><strong>Watch the introduction video</strong></a></p>
+<p align="center">▶️ <a href="https://bob19142005.github.io/bob-network-portfolio/video/intro.mp4"><strong>Watch the introduction video (5:00)</strong></a></p>
 
 ---
 
