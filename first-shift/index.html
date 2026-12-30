@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Shift: find a first job in Toronto</title>
+<style>
+:root{--sun:#ffc42e;--ink:#14213d;--soft:#4a5670;--blue:#1747c7;--sky:#e6eefb;--line:#b9c6de;--ok:#17653f}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 "Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:var(--sun);padding:26px 0 30px}
+.name{font-weight:700;font-size:18px;margin:0 0 22px}
+h1{font-size:clamp(34px,8vw,54px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;max-width:13ch}
+header p.sub{font-size:19px;margin:0;max-width:46ch}
+fieldset{border:0;padding:0;margin:34px 0 0;min-width:0}
+legend{font-size:25px;font-weight:700;line-height:1.2;padding:0;margin-bottom:4px}
+.hint{color:var(--soft);margin:0 0 12px}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+.picks.small{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.pick{display:flex;gap:11px;align-items:center;min-height:50px;padding:9px 12px;border:2px solid var(--line);border-radius:10px;cursor:pointer}
+.pick:has(:checked){background:var(--sky);border-color:var(--blue)}
+.pick:has(:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.pick input{width:21px;height:21px;margin:0;flex:none;accent-color:var(--blue)}
+.go{display:block;width:100%;margin:30px 0 8px;min-height:58px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-size:20px;font-weight:700;cursor:pointer}
+.msg{color:#a12318;min-height:1.5em;margin:0}
+#out{padding-bottom:20px}
+#out h2{font-size:32px;line-height:1.15;letter-spacing:-.01em;margin:34px 0 6px}
+.job{border-top:3px solid var(--ink);padding:18px 0 24px}
+.job h3{font-size:25px;line-height:1.2;margin:0 0 2px}
+.fit{font-weight:700;color:var(--ok);margin:0 0 8px}
+.job p{margin:0 0 10px;max-width:62ch}
+.next{background:var(--sun);padding:12px 14px;border-radius:0 10px 10px 10px;margin:12px 0}
+.next b{display:block}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 15px;border:2px solid var(--blue);border-radius:10px;background:#fff;color:var(--blue);text-decoration:none;font-weight:600;cursor:pointer}
+.box{background:var(--sky);padding:20px 18px;margin:26px 0;border-radius:10px}
+.box h2{margin:0 0 6px!important;font-size:25px!important}
+.box ul{margin:0 0 14px;padding-left:20px}.box li{margin-bottom:8px}
+mark{background:var(--sun);color:inherit;padding:0 3px}
+footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--soft);font-size:15px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="name">First Shift</p>
+  <h1>You can already do more than you think.</h1>
+  <p class="sub">Tell us what you have done, here or in another country. We show you first jobs in Toronto that fit, and what to do next.</p>
+</div></header>
+<main class="wrap">
+<form id="form" novalidate>
+  <fieldset><legend>What have you done before?</legend><p class="hint">Jobs, school, volunteering and helping your family all count.</p><div class="picks" id="skills"></div></fieldset>
+  <fieldset><legend>When can you work?</legend><p class="hint">Choose every time that is possible for you.</p><div class="picks small" id="times"></div></fieldset>
+  <fieldset><legend>What describes you?</legend><p class="hint">Leave a box empty if it does not apply.</p><div class="picks" id="about"></div></fieldset>
+  <button class="go" type="submit">Show my jobs</button>
+  <p class="msg" id="msg" role="alert"></p>
+</form>
+<section id="out" tabindex="-1" hidden></section>
+</main>
+<footer><div class="wrap">Your answers stay on this page and are not saved. First Shift suggests types of jobs, not guaranteed openings. For ages 16 and up. Rules checked in December 2026: always confirm on the official pages.</div></footer>
+<script>
+const SKILLS={
+ customers:['Helped or served people','helped and served people','Served [number] people a day at [place], answering questions and solving problems.'],
+ cash:['Handled money or sales','handled money','Handled cash and sales at [place], and checked the total at the end of the day.'],
+ food:['Cooked or prepared food','prepared food','Prepared food for [number] people at [place], keeping the work area clean.'],
+ clean:['Cleaned or organized a space','kept a space clean and organized','Cleaned and organized [area] at [place] every [day or week].'],
+ lift:['Lifted, packed or moved things','packed and moved items','Packed and moved [type of items] at [place], working safely and on time.'],
+ kids:['Looked after or taught children','looked after children','Looked after [number] children aged [ages], planning activities and keeping them safe.'],
+ tech:['Fixed phones, computers or Wi-Fi','solved technical problems','Solved phone, computer and Wi-Fi problems for [who], explaining each step clearly.'],
+ office:['Used Word, Excel or email for work or school','worked with documents and email','Prepared documents and spreadsheets in Word and Excel for [project or place].'],
+ phone:['Helped people by phone or chat','helped people by phone and chat','Answered [number] calls or messages a day for [place].'],
+ events:['Helped run an event or a team','helped run events','Helped organize [event] for [number] people, working with a team of [number].'],
+ langs:['Speak more than one language','communicated in more than one language','Communicate in [languages], and helped people understand each other at [place].'],
+ outdoor:['Worked outside','worked outside','Worked outside in all weather at [place], doing [type of work].'],
+ social:['Made videos or social media posts','created social media content','Created [number] videos or posts for [account or project].'],
+ build:['Repaired or built things','repaired and built things','Repaired and built [type of items] at [place], using hand tools safely.']};
+const TIMES={day:'Weekdays',eve:'Evenings',wknd:'Weekends',night:'Overnight'};
+const ABOUT={adult:'I am 18 or older',study:'I am on a study permit',smart:'I have Smart Serve',food:'I have a food handler certificate',guard:'I have a security guard licence',aid:'I have first aid and CPR'};
+const CERT={
+ smart:['Smart Serve','https://smartserve.ca/online-training/','the certificate for selling or serving alcohol in Ontario'],
+ food:['a food handler certificate','https://www.ontario.ca/page/food-handler-training-and-certification','a short food safety course and exam'],
+ guard:['a security guard licence','https://ontario.ca/page/security-guard-or-private-investigator-licence-individuals','at least 40 hours of training with first aid, a test, and a clean criminal record'],
+ aid:['first aid and CPR','https://www.redcross.ca/training-and-certification','a short course that many programs for children ask for']};
+// w: how much each past activity counts. need: required certificate. plus: helpful certificate.
+const JOBS=[
+ {t:'Cashier',q:'cashier',d:'Serve customers at the checkout and take payments.',w:{cash:3,customers:3,langs:1},s:'day eve wknd',n:'Visit three stores near you on a weekday afternoon, when they are quieter. Ask if they are hiring and leave your resume.'},
+ {t:'Retail sales associate',q:'retail sales associate',d:'Help customers find what they need and keep the store tidy.',w:{customers:3,cash:1,langs:2,clean:1},s:'day eve wknd',n:'Choose a store you know well. Prepare one sentence about a product you would recommend.'},
+ {t:'Grocery stock clerk',q:'grocery clerk',d:'Fill shelves, check dates and move stock.',w:{lift:3,clean:2},s:'day eve wknd night',n:'Apply on the careers page of two grocery chains, and mention early or late shifts if you can do them.'},
+ {t:'Coffee shop team member',q:'barista',d:'Take orders, make drinks and keep the shop clean.',w:{customers:3,food:2,clean:1,cash:1},s:'day eve wknd',plus:'food',n:'Order something, watch how the team works, then ask for the manager\'s name for your application.'},
+ {t:'Fast-food crew member',q:'food counter attendant',d:'Prepare food, serve customers and clean.',w:{food:3,customers:2,clean:2},s:'day eve wknd night',plus:'food',n:'Apply to three locations of the same chain. Each one often hires for itself.'},
+ {t:'Kitchen helper',q:'kitchen helper',d:'Wash dishes, prepare ingredients and keep the kitchen clean.',w:{clean:3,food:2,lift:1},s:'day eve wknd',plus:'food',n:'Visit restaurants between lunch and dinner. Ask to speak with the kitchen manager.'},
+ {t:'Restaurant server',q:'food and beverage server',d:'Take orders and serve tables, often including alcohol.',w:{customers:3,cash:1,langs:1,food:1},s:'day eve wknd',need:'smart',adult:1,n:'Apply for host or food runner jobs too. They are a common first step to serving.'},
+ {t:'Warehouse associate',q:'warehouse',d:'Pick, pack and move orders.',w:{lift:3,clean:1,office:1},s:'day eve wknd night',n:'Before you apply, check how you would get there and back by transit for the full shift.'},
+ {t:'Security guard',q:'security guard',d:'Watch a site, help visitors and write short reports.',w:{customers:2,phone:2,office:1},s:'day eve wknd night',need:'guard',adult:1,n:'Read the job ads first and note which sites interest you, such as offices, stores or events.'},
+ {t:'Cleaner',q:'cleaner',d:'Clean offices, schools or homes.',w:{clean:3,lift:1},s:'day eve wknd night',n:'Look for office cleaning jobs if you need evenings. They usually start after business hours.'},
+ {t:'After-school or camp leader',q:'camp counsellor',d:'Run games and activities, and keep children safe.',w:{kids:3,events:2,outdoor:1},s:'day',plus:'aid',n:'Contact two community centres and ask when they hire. Be ready for a police record check.'},
+ {t:'Tutor',q:'tutor',d:'Help students with homework, a subject or a language.',w:{kids:2,langs:2,office:1,tech:1},s:'day eve wknd',n:'Pick one subject you know well and write down how you would explain one lesson.'},
+ {t:'Call centre agent',q:'customer service representative',d:'Answer questions by phone or chat. A second language is often a plus.',w:{phone:3,langs:3,customers:2,office:1},s:'day eve wknd night',n:'Search again with the word "bilingual" and your language.'},
+ {t:'Junior IT support',q:'help desk technician',d:'Help people with computers, passwords and connections.',w:{tech:3,customers:2,phone:2,office:1},s:'day eve',n:'Write down one problem you solved: what was wrong, what you checked and how you fixed it.'},
+ {t:'Receptionist or office assistant',q:'receptionist',d:'Welcome visitors, answer calls and manage documents.',w:{office:3,phone:2,customers:2,langs:1},s:'day',n:'Ask someone to check your resume and email for mistakes. In this job, details are the test.'},
+ {t:'Event staff',q:'event staff',d:'Set up, welcome guests and pack up at events.',w:{events:3,customers:2,lift:1},s:'eve wknd',n:'Contact two event staffing agencies and give them your exact free days.'},
+ {t:'Social media assistant',q:'social media',d:'Make posts and short videos for a business.',w:{social:3,office:1,langs:1},s:'day eve',n:'Choose your three best posts and put the links at the top of your resume.'},
+ {t:'Landscaping or snow removal worker',q:'landscape labourer',d:'Look after gardens in warm months and clear snow in winter.',w:{outdoor:3,lift:2,build:1},s:'day',n:'Call small local companies directly. Ask what boots and clothing you need.'},
+ {t:'Maintenance helper',q:'handyman',d:'Help with small repairs in buildings.',w:{build:3,clean:1,lift:1,tech:1},s:'day eve',n:'List the tools you can use safely and add them to your resume.'}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const boxes=(id,o)=>$(id).innerHTML=Object.entries(o).map(([k,v])=>`<label class="pick"><input type="checkbox" name="${id}" value="${k}"><span>${esc(Array.isArray(v)?v[0]:v)}</span></label>`).join('');
+boxes('skills',SKILLS);boxes('times',TIMES);boxes('about',ABOUT);
+const got=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(x=>x.value);
+
+function match(skills,times,about){
+  return JOBS.filter(j=>!j.adult||about.includes('adult')).map(j=>{
+    const hits=Object.keys(j.w).filter(k=>skills.includes(k)).sort((a,b)=>j.w[b]-j.w[a]);
+    const total=Object.values(j.w).reduce((a,b)=>a+b,0),pts=hits.reduce((n,k)=>n+j.w[k],0);
+    const when=j.s.split(' ').filter(x=>times.includes(x)),core=hits.some(k=>j.w[k]===Math.max(...Object.values(j.w)));
+    const missing=j.need&&!about.includes(j.need);
+    return {j,hits,when,core,missing,score:pts/total-(missing?.15:0)};
+  }).filter(m=>m.hits.length&&m.when.length&&m.core).sort((a,b)=>b.score-a.score).slice(0,5);
+}
+const fit=m=>m.missing?'Possible after one certificate':m.score>=.6?'Strong fit':m.score>=.35?'Good fit':'Worth trying';
+function jobHtml(m,about){const {j}=m,q=encodeURIComponent(j.q);
+  const c=j.need||j.plus,has=c&&about.includes(c),C=c&&CERT[c];
+  const cert=!c?'':has?`<p>You already have ${esc(C[0])}. Put it near the top of your resume.</p>`:`<p><b>${j.need?'You need':'It helps to have'} <a href="${C[1]}" target="_blank" rel="noopener">${esc(C[0])}</a></b>: ${esc(C[2])}.${j.need==='smart'?' You may not need it where no alcohol is sold.':''}</p>`;
+  return `<article class="job"><h3>${esc(j.t)}</h3><p class="fit">${fit(m)}</p><p>${esc(j.d)}</p>
+  <p><b>Why it fits:</b> you have ${esc(list(m.hits.map(k=>SKILLS[k][1])))}. You are free on ${esc(list(m.when.map(x=>TIMES[x].toLowerCase())).replace('overnight','overnight shifts'))}.</p>${cert}
+  <div class="next"><b>Your next step</b>${esc(j.n)}</div>
+  <div class="links"><a class="btn" target="_blank" rel="noopener" href="https://www.jobbank.gc.ca/jobsearch/jobsearch?searchstring=${q}&locationstring=Toronto%2C+ON&mid=22437" aria-label="See ${esc(j.t)} openings on Job Bank">See openings on Job Bank</a><a class="btn" target="_blank" rel="noopener" href="https://ca.indeed.com/jobs?q=${q}&l=Toronto%2C+ON" aria-label="Search Indeed for ${esc(j.t)}">Search Indeed</a></div></article>`}
+let copyText='';
+$('form').onsubmit=e=>{e.preventDefault();
+  const skills=got('skills'),times=got('times'),about=got('about'),fail=(t,id)=>{$('msg').textContent=t;$('out').hidden=true;$(id).querySelector('input').focus()};
+  if(!skills.length)return fail('Choose at least one thing you have done.','skills');
+  if(!times.length)return fail('Choose at least one time you can work.','times');
+  $('msg').textContent='';
+  const ms=match(skills,times,about),order=[...new Set([...ms.flatMap(m=>m.hits),...skills])].slice(0,4);
+  const lines=order.map(k=>SKILLS[k][2]);copyText=lines.map(l=>'- '+l).join('\n');
+  const say=`This would be my first job of this kind in Canada, but I have already ${list(order.slice(0,2).map(k=>SKILLS[k][1]))}. I am ready to learn, and I am available ${list(times.map(x=>({day:'on weekdays',eve:'in the evening',wknd:'on weekends',night:'overnight'})[x]))}.`;
+  $('out').innerHTML=(ms.length?`<h2>${ms.length===1?'1 job fits you':ms.length+' jobs fit you'}</h2><p class="hint">Best fit first, based on what you chose. If Job Bank shows few openings, try Indeed too.</p>${ms.map(m=>jobHtml(m,about)).join('')}`:'<h2>No match for those times yet</h2><p>Add another time you can work, or one more thing you have done, then show your jobs again.</p>')+
+  `<div class="box"><h2>Say it on your resume</h2><p>Replace every <mark>[highlighted part]</mark> with your real details. Keep only what is true.</p><ul>${lines.map(l=>`<li>${esc(l).replace(/\[[^\]]+\]/g,'<mark>$&</mark>')}</li>`).join('')}</ul><button class="btn" type="button" id="copy">Copy these lines</button> <span id="copied" role="status"></span></div>
+  <div class="box"><h2>If they say you have no experience</h2><p>"${esc(say)}"</p><p>Since January 1, 2026, Ontario employers with 25 or more employees cannot ask for Canadian experience in a public job ad. <a href="https://www.ontario.ca/ESAjobpostings" target="_blank" rel="noopener">Read the Ontario rules</a></p></div>
+  ${about.includes('study')?'<div class="box"><h2>On a study permit</h2><p>If your permit allows off-campus work, the limit is 24 hours a week during school terms, for all your jobs together. <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html" target="_blank" rel="noopener">Check the rules on Canada.ca</a></p></div>':''}
+  <div class="box"><h2>Get free help from a person</h2><p>Ontario offers free help with resumes, interviews and finding a job. Never pay someone to hire you.</p><a class="btn" href="https://www.ontario.ca/page/job-programs-youth" target="_blank" rel="noopener">Find free job help</a></div>`;
+  $('out').hidden=false;$('out').focus({preventScroll:true});$('out').scrollIntoView();
+  $('copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(copyText);ok=true}catch{const t=document.createElement('textarea');t.value=copyText;document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}$('copied').textContent=ok?'Copied':'Copy did not work. Select the lines and copy them.'};
+};
+</script>
+</body>
+</html>
