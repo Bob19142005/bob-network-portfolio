@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rack Map: Bob's home lab</title>
+<style>
+:root{
+  --cabinet:#dfe4e2; --rail:#b3bcb9; --face:#2d393e; --face-2:#3b4a50;
+  --ink:#172126; --muted:#4c5a60; --tape:#ffe04a; --action:#00569c; --paper:#f7f9f8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cabinet);color:var(--ink);font:400 17px/1.45 Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--action);outline-offset:2px}
+.page{max-width:1060px;margin:0 auto;padding:22px 16px 48px}
+h1{font-size:34px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;line-height:1.2;margin:0 0 10px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:18px 0 6px}
+.search{flex:1 1 260px}
+label{display:block;font-size:15px;margin-bottom:4px}
+input[type=text],input[type=search],input[type=number],select{width:100%;min-height:44px;padding:8px 10px;border:2px solid #7c8a8f;background:#fff;border-radius:3px}
+.btn{min-height:44px;padding:8px 14px;border:2px solid var(--action);background:var(--paper);color:var(--action);border-radius:3px}
+.btn.main{background:var(--action);color:#fff}
+.btn.danger{border-color:#a3231b;color:#a3231b}
+.results{list-style:none;margin:0 0 10px;padding:0}
+.results button{width:100%;text-align:left;min-height:44px;padding:8px 10px;border:0;border-bottom:1px solid var(--rail);background:var(--paper)}
+.progress{margin:10px 0 16px;color:var(--muted)}
+.layout{display:grid;gap:22px}
+.stage{position:relative;min-width:0}
+.rack{background:var(--rail);padding:12px 34px 18px 12px;border-radius:4px}
+.desk{margin-top:26px;padding:0 34px 18px 12px}
+.desk h2,.rack h2{font-size:17px;margin:0 0 8px}
+.device{background:var(--face);color:#fff;margin-bottom:20px;padding:8px 10px 12px}
+.device:last-child{margin-bottom:0}
+.device-name{display:flex;gap:10px;align-items:baseline;width:100%;min-height:32px;background:none;border:0;color:#fff;text-align:left;padding:0 0 4px}
+.device-name b{font-size:19px}
+.device-name span{color:#cbd6d9;font-size:15px}
+.ports{display:flex;gap:10px;flex-wrap:wrap}
+.bank{display:grid;gap:3px;grid-auto-rows:28px}
+.bank.wide{grid-template-columns:repeat(var(--cols),minmax(0,1fr));flex:1 1 280px;max-width:480px}
+.bank.few{grid-template-columns:repeat(auto-fill,minmax(74px,1fr));flex:1 1 74px;max-width:330px}
+.port{border:1px solid #82949b;background:#141c1f;color:#d5dfe2;font-size:13px;padding:0;border-radius:2px;min-width:0;white-space:nowrap;position:relative;z-index:3}
+.port.used{background:var(--c);color:var(--t);border-color:#fff}
+.port.on{outline:3px solid var(--tape);outline-offset:1px;z-index:4}
+svg.cables{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.cable-back{fill:none;stroke:#0d1417;stroke-linecap:round;stroke-linejoin:round}
+.cable{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.panel{background:var(--paper);padding:18px;border-top:6px solid var(--action);align-self:start}
+.tape{background:var(--tape);color:#111;padding:10px 14px;margin:0 0 14px;font-size:19px;line-height:1.35;overflow-wrap:anywhere}
+.tape strong{display:block;font-size:26px}
+.impact{border-left:5px solid #a3231b;padding:2px 0 2px 12px;margin:14px 0}
+.impact.safe{border-color:#1d7044}
+.status{margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.portlist{list-style:none;padding:0;margin:0 0 6px}
+.portlist button{width:100%;min-height:44px;text-align:left;border:0;border-bottom:1px solid var(--rail);background:none;padding:6px 0}
+dialog{border:0;border-top:6px solid var(--action);background:var(--paper);color:var(--ink);padding:20px;width:min(460px,calc(100vw - 24px));max-height:90vh;overflow:auto}
+dialog::backdrop{background:rgba(18,28,32,.65)}
+.field{margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.error{color:#a3231b;min-height:1.4em;margin:0}
+.check{display:flex;gap:10px;align-items:center;min-height:44px}
+.check input{width:22px;height:22px}
+.foot{margin-top:30px;color:var(--muted);font-size:15px}
+[hidden]{display:none!important}
+@media(min-width:860px){.layout{grid-template-columns:minmax(0,1fr) 350px}.panel{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+@media(max-width:859px){
+  .panel{padding:14px 16px}.tape{padding:6px 12px;margin-bottom:10px;font-size:17px}.tape strong{font-size:21px}.impact{margin:8px 0}
+  .panel.open{position:fixed;left:0;right:0;bottom:0;z-index:10;max-height:46vh;overflow:auto;box-shadow:0 0 0 100vmax transparent,0 -3px 0 var(--rail)}
+  body.sheet .page{padding-bottom:56vh}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Rack Map</h1>
+  <p class="lead">Bob's Cisco home lab. Tap a port to see where its cable goes, and what goes offline if you unplug it.</p>
+
+  <div class="tools">
+    <div class="search"><label for="q">Find a device, port or cable</label><input id="q" type="search" autocomplete="off" placeholder="Try SW1 or C-02"></div>
+    <button class="btn" id="addDevice">Add a device</button>
+  </div>
+  <ul class="results" id="results" hidden></ul>
+  <p class="progress" id="progress" role="status"></p>
+
+  <div class="layout">
+    <div class="stage" id="stage">
+      <div id="devices"></div>
+      <svg class="cables" id="svg" aria-hidden="true"></svg>
+    </div>
+    <section class="panel" id="panel" aria-live="polite"></section>
+  </div>
+
+  <div class="foot">
+    <p>Changes are saved in this browser, on this device only. Save a copy to move your map to another device.</p>
+    <div class="row">
+      <button class="btn" id="save">Save a copy</button>
+      <button class="btn" id="open">Open a copy</button>
+      <button class="btn danger" id="reset">Reset the map</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+    <p class="error" id="fileMsg" role="status"></p>
+  </div>
+</main>
+
+<dialog id="cableDlg" aria-labelledby="cableTitle"><form id="cableForm" method="dialog" novalidate>
+  <h2 id="cableTitle"></h2>
+  <div class="field"><label for="cLabel">Label on the cable</label><input type="text" id="cLabel" maxlength="20"></div>
+  <div class="two">
+    <div class="field"><label for="aDev">From device</label><select id="aDev"></select></div>
+    <div class="field"><label for="aPort">Port</label><select id="aPort"></select></div>
+    <div class="field"><label for="bDev">To device</label><select id="bDev"></select></div>
+    <div class="field"><label for="bPort">Port</label><select id="bPort"></select></div>
+  </div>
+  <div class="field"><label for="cColor">Cable color</label><select id="cColor"></select></div>
+  <div class="field"><label for="cNote">What it carries</label><input type="text" id="cNote" maxlength="80" placeholder="VLAN 10, trunk, uplink"></div>
+  <p class="error" id="cErr" role="alert"></p>
+  <div class="row"><button class="btn main" type="submit">Save cable</button><button class="btn" type="button" data-close>Cancel</button></div>
+</form></dialog>
+
+<dialog id="devDlg" aria-labelledby="devTitle"><form id="devForm" method="dialog" novalidate>
+  <h2 id="devTitle"></h2>
+  <div class="field"><label for="dName">Name</label><input type="text" id="dName" maxlength="24" placeholder="NAS"></div>
+  <div class="field"><label for="dModel">Model or description</label><input type="text" id="dModel" maxlength="40"></div>
+  <div class="field"><label for="dPlace">Where it is</label><select id="dPlace"><option value="rack">In the rack</option><option value="desk">Outside the rack</option></select></div>
+  <div class="field" id="countField"><label for="dCount">Number of network ports (1 to 48)</label><input type="number" id="dCount" min="1" max="48" value="1"></div>
+  <p class="error" id="dErr" role="alert"></p>
+  <div class="row"><button class="btn main" type="submit">Save device</button><button class="btn" type="button" data-close>Cancel</button></div>
+</form></dialog>
+
+<dialog id="askDlg" aria-labelledby="askText"><h2 id="askText"></h2><div class="row"><button class="btn danger" id="askYes"></button><button class="btn" type="button" data-close>Keep it</button></div></dialog>
+
+<script>
+const KEY='rack-map-v1';
+const COLORS={blue:['#1f6fc4','#fff'],yellow:['#f2c200','#111'],red:['#c9342b','#fff'],green:['#23824e','#fff'],white:['#f2f4f3','#111'],orange:['#e87a1d','#111'],purple:['#7a4fb0','#fff'],grey:['#93a0a5','#111']};
+const range=(n,f)=>Array.from({length:n},(_,i)=>f(i+1));
+const seed=()=>{
+  const cat=()=>[...range(24,i=>'Fa1/0/'+i),'Gi1/0/1','Gi1/0/2'];
+  return {devices:[
+    {id:'r1',name:'R1',model:'Cisco 1921 router',place:'rack',ports:['Gi0/0','Gi0/1']},
+    {id:'sw1',name:'SW1',model:'Catalyst 3750 switch',place:'rack',ports:cat()},
+    {id:'r2',name:'R2',model:'Cisco 1921 router',place:'rack',ports:['Gi0/0','Gi0/1']},
+    {id:'sw2',name:'SW2',model:'Catalyst 3750 switch',place:'rack',ports:cat()},
+    {id:'pc',name:'Laptop',model:'Employee computer',place:'desk',ports:['Ethernet']},
+    {id:'srv',name:'Server',model:'Ubuntu Linux',place:'desk',ports:['Ethernet']}],
+  cables:[
+    {id:'c1',label:'C-01',a:['sw1','Gi1/0/1'],b:['r1','Gi0/0'],color:'yellow',note:'Trunk, VLANs 10 and 20',checked:false},
+    {id:'c2',label:'C-02',a:['r1','Gi0/1'],b:['r2','Gi0/1'],color:'red',note:'Link between sites, 192.168.100.0/30',checked:false},
+    {id:'c3',label:'C-03',a:['sw2','Gi1/0/1'],b:['r2','Gi0/0'],color:'yellow',note:'Trunk, VLANs 30 and 40',checked:false},
+    {id:'c4',label:'C-04',a:['pc','Ethernet'],b:['sw1','Fa1/0/1'],color:'blue',note:'VLAN 10, Employees',checked:false},
+    {id:'c5',label:'C-05',a:['srv','Ethernet'],b:['sw2','Fa1/0/1'],color:'blue',note:'VLAN 30, server',checked:false}]};
+};
+function valid(m){
+  if(!m||!Array.isArray(m.devices)||!Array.isArray(m.cables))return false;
+  const str=x=>typeof x==='string', by=new Map();
+  for(const d of m.devices){ if(!d||!str(d.id)||by.has(d.id)||!str(d.name)||!str(d.model)||!['rack','desk'].includes(d.place)||!Array.isArray(d.ports)||!d.ports.length||!d.ports.every(str))return false; by.set(d.id,d); }
+  const used=new Set();
+  return m.cables.every(c=>c&&str(c.id)&&str(c.label)&&str(c.note)&&Object.hasOwn(COLORS,c.color)&&[c.a,c.b].every(e=>{
+    if(!Array.isArray(e)||!by.has(e[0])||!by.get(e[0]).ports.includes(e[1]))return false;
+    const k=JSON.stringify([e[0],e[1]]); if(used.has(k))return false; used.add(k); return true;}));
+}
+let map; try{map=JSON.parse(localStorage.getItem(KEY))}catch{} if(!valid(map))map=seed();
+let sel=null; // {cable}|{device}|{free:[dev,port]}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dev=id=>map.devices.find(d=>d.id===id);
+const cab=id=>map.cables.find(c=>c.id===id);
+const at=(d,p)=>map.cables.find(c=>[c.a,c.b].some(e=>e[0]===d&&e[1]===p));
+const endName=e=>dev(e[0]).name+' '+e[1];
+const uid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+function store(){try{localStorage.setItem(KEY,JSON.stringify(map))}catch{$('fileMsg').textContent='This browser is blocking saved data. Use "Save a copy" to keep your changes.'}}
+
+function side(start,without){
+  const seen=new Set([start]),todo=[start];
+  while(todo.length){const x=todo.pop();for(const c of map.cables){if(c.id===without)continue;
+    const n=c.a[0]===x?c.b[0]:c.b[0]===x?c.a[0]:null;if(n&&!seen.has(n)){seen.add(n);todo.push(n)}}}
+  return seen;
+}
+function impact(c){
+  const A=side(c.a[0],c.id);
+  if(A.has(c.b[0]))return {safe:true,text:'Every device still has another cable path. The connection can still pause while the network switches over.'};
+  const B=side(c.b[0],c.id),n=s=>list(map.devices.filter(d=>s.has(d.id)).map(d=>d.name));
+  return {safe:false,text:`${n(A)} can no longer reach ${n(B)}.`};
+}
+
+const short=p=>p.split('/').at(-1);
+function bank(d,ports,wide){
+  const cols=Math.min(12,Math.ceil(ports.length/2));
+  let order=ports;
+  if(wide){order=[];for(let i=0;i<ports.length;i+=cols*2){const s=ports.slice(i,i+cols*2);const top=s.filter((_,k)=>k%2===0),bot=s.filter((_,k)=>k%2);order.push(...top,...Array(cols-top.length).fill(null),...bot,...Array(cols-bot.length).fill(null))}}
+  return `<div class="bank ${wide?'wide':'few'}" style="--cols:${cols}">`+order.map(p=>{
+    if(p===null)return '<span></span>';
+    const c=at(d.id,p),col=c&&COLORS[c.color];
+    const on=sel&&((sel.cable&&c&&c.id===sel.cable)||(sel.free&&sel.free[0]===d.id&&sel.free[1]===p));
+    const say=c?`${d.name} ${p}, cable ${c.label}`:`${d.name} ${p}, empty`;
+    return `<button class="port${c?' used':''}${on?' on':''}" data-d="${esc(d.id)}" data-p="${esc(p)}" ${c?`style="--c:${col[0]};--t:${col[1]}"`:''} aria-label="${esc(say)}" title="${esc(say)}">${esc(wide?short(p).replace(/^Port /,''):p)}</button>`}).join('')+'</div>';
+}
+function deviceHtml(d){
+  const main=d.ports.filter(p=>!/^Gi1\/0\//.test(p)),up=d.ports.filter(p=>/^Gi1\/0\//.test(p));
+  return `<div class="device"><button class="device-name" data-dev="${esc(d.id)}"><b>${esc(d.name)}</b><span>${esc(d.model)}</span></button><div class="ports">${main.length?bank(d,main,main.length>6):''}${up.length?bank(d,up,false):''}</div></div>`;
+}
+function render(){
+  const rack=map.devices.filter(d=>d.place==='rack'),desk=map.devices.filter(d=>d.place==='desk');
+  $('devices').innerHTML=`<div class="rack"><h2>In the rack</h2>${rack.map(deviceHtml).join('')||'<p>No devices here yet. Add one to start your map.</p>'}</div>`+(desk.length?`<div class="desk"><h2>Outside the rack</h2>${desk.map(deviceHtml).join('')}</div>`:'');
+  const done=map.cables.filter(c=>c.checked).length;
+  $('progress').textContent=map.cables.length?`${done} of ${map.cables.length} cables checked against the real equipment.`:'No cables yet. Tap an empty port to add one.';
+  panel();draw();
+}
+function draw(){
+  const box=$('stage').getBoundingClientRect();
+  const pt=e=>{const b=[...document.querySelectorAll('.port')].find(x=>x.dataset.d===e[0]&&x.dataset.p===e[1]);if(!b)return null;const r=b.getBoundingClientRect(),d=b.closest('.device').getBoundingClientRect();return[r.left+r.width/2-box.left,r.bottom-2-box.top,d.bottom-box.top]};
+  const cs=[...map.cables].sort((x,y)=>(sel?.cable===x.id)-(sel?.cable===y.id));
+  $('svg').innerHTML=cs.map(c=>{const a=pt(c.a),b=pt(c.b);if(!a||!b)return'';
+    const on=sel?.cable===c.id,dim=sel?.cable&&!on,w=on?6:3,k=map.cables.indexOf(c)%5,lane=box.width-7-k*5,ya=a[2]+4+k*3,yb=b[2]+4+k*3;
+    if(Math.abs(ya-yb)<1){return line(`M${a[0]} ${a[1]} V${ya} H${b[0]} V${b[1]}`)}
+    const v=yb>ya?1:-1,q=Math.min(8,Math.abs(yb-ya)/2);
+    const p=`M${a[0]} ${a[1]} V${ya} H${lane-q} Q${lane} ${ya} ${lane} ${ya+v*q} V${yb-v*q} Q${lane} ${yb} ${lane-q} ${yb} H${b[0]} V${b[1]}`;
+    return line(p);
+    function line(p){return `<g opacity="${dim?.18:on?1:.85}"><path class="cable-back" d="${p}" stroke-width="${w+2}"/><path class="cable" d="${p}" stroke="${COLORS[c.color][0]}" stroke-width="${w}"/></g>`}}).join('');
+}
+function panel(){
+  const el=$('panel'),open=!!sel;el.classList.toggle('open',open);document.body.classList.toggle('sheet',open);
+  if(!sel){el.innerHTML='<h2>Choose a port</h2><p>Colored ports have a cable. Dark ports are empty: tap one to add a cable. Tap a device name to see all its connections.</p>';return}
+  if(sel.cable){const c=cab(sel.cable),i=impact(c);
+    el.innerHTML=`<div class="tape"><strong>${esc(c.label)}</strong>${esc(endName(c.a))}<br>to ${esc(endName(c.b))}</div>
+    <p>${esc(c.color[0].toUpperCase()+c.color.slice(1))} cable. ${esc(c.note)}</p>
+    <div class="impact ${i.safe?'safe':''}"><b>If you unplug it</b><br>${esc(i.text)}</div>
+    <p class="status">${c.checked?'Checked against the real cable.':'Not checked yet. Follow the real cable, then confirm.'}</p>
+    <div class="row"><button class="btn main" data-act="check">${c.checked?'Mark as not checked':'I checked this cable'}</button><button class="btn" data-act="edit">Edit cable</button><button class="btn danger" data-act="remove">Remove cable</button><button class="btn" data-act="close">Close</button></div>`}
+  else if(sel.free){el.innerHTML=`<h2>${esc(endName(sel.free))} is empty</h2><p>Add a cable if something is plugged in here.</p><div class="row"><button class="btn main" data-act="add">Add a cable</button><button class="btn" data-act="close">Close</button></div>`}
+  else{const d=dev(sel.device),cs=map.cables.filter(c=>c.a[0]===d.id||c.b[0]===d.id);
+    el.innerHTML=`<h2>${esc(d.name)}</h2><p>${esc(d.model)}. ${cs.length} of ${d.ports.length} ports in use.</p><ul class="portlist">${cs.map(c=>{const m=c.a[0]===d.id?c.a:c.b,o=m===c.a?c.b:c.a;return`<li><button data-cable="${esc(c.id)}"><b>${esc(m[1])}</b> goes to ${esc(endName(o))} (${esc(c.label)})</button></li>`}).join('')}</ul>
+    <div class="row"><button class="btn" data-act="editDev">Edit device</button><button class="btn" data-act="up">Move up</button><button class="btn" data-act="down">Move down</button><button class="btn danger" data-act="removeDev">Remove device</button><button class="btn" data-act="close">Close</button></div>`}
+}
+function choose(s){sel=s;render();$('panel').scrollTop=0;if(s)showTop()}
+function showTop(){if(!matchMedia('(max-width:859px)').matches)return;
+  const t=document.querySelector('.port.on')?.closest('.device')||[...document.querySelectorAll('.device-name')].find(x=>x.dataset.dev===sel.device)?.closest('.device');
+  if(t)scrollTo({top:scrollY+t.getBoundingClientRect().top-10})}
+
+$('devices').onclick=e=>{const p=e.target.closest('.port'),n=e.target.closest('.device-name');
+  if(p){const{d,p:port}=p.dataset,c=at(d,port);choose(c?{cable:c.id}:{free:[d,port]});
+    [...document.querySelectorAll('.port')].find(x=>x.dataset.d===d&&x.dataset.p===port)?.focus({preventScroll:true})}
+  else if(n)choose({device:n.dataset.dev})};
+$('panel').onclick=e=>{const c=e.target.closest('[data-cable]');if(c)return choose({cable:c.dataset.cable});
+  const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;
+  if(a==='close')choose(null);
+  if(a==='check'){cab(sel.cable).checked=!cab(sel.cable).checked;store();render()}
+  if(a==='edit')cableForm(cab(sel.cable));
+  if(a==='add')cableForm(null,sel.free);
+  if(a==='remove'){const x=sel.cable;ask(`Remove cable ${cab(x).label} from the map?`,'Remove cable',()=>{map.cables=map.cables.filter(c=>c.id!==x);store();choose(null)})}
+  if(a==='editDev')deviceForm(dev(sel.device));
+  if(a==='removeDev'){const x=sel.device;ask(`Remove ${dev(x).name} and its cables from the map?`,'Remove device',()=>{map.devices=map.devices.filter(d=>d.id!==x);map.cables=map.cables.filter(c=>c.a[0]!==x&&c.b[0]!==x);store();choose(null)})}
+  if(a==='up'||a==='down'){const d=dev(sel.device),same=map.devices.filter(x=>x.place===d.place),o=same[same.indexOf(d)+(a==='up'?-1:1)];
+    if(o){const i=map.devices.indexOf(d),j=map.devices.indexOf(o);map.devices[i]=o;map.devices[j]=d;store();render()}}};
+
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+let yes=null;function ask(t,b,f){$('askText').textContent=t;$('askYes').textContent=b;yes=f;$('askDlg').showModal()}
+$('askYes').onclick=()=>{$('askDlg').close();yes&&yes()};
+
+let editing=null;
+$('cColor').innerHTML=Object.keys(COLORS).map(c=>`<option value="${c}">${c[0].toUpperCase()+c.slice(1)}</option>`).join('');
+function fillPorts(which,want){const d=dev($(which+'Dev').value);
+  $(which+'Port').innerHTML=d.ports.map(p=>{const c=at(d.id,p),busy=c&&c!==editing;return`<option value="${esc(p)}" ${busy?'disabled':''}>${esc(p)}${busy?' (in use)':''}</option>`}).join('');
+  const free=d.ports.find(p=>{const c=at(d.id,p);return!c||c===editing});$(which+'Port').value=want||free||''}
+function cableForm(c,free){
+  editing=c;$('cErr').textContent='';$('cableTitle').textContent=c?'Edit cable':'Add a cable';
+  const o=map.devices.map(d=>`<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('');$('aDev').innerHTML=o;$('bDev').innerHTML=o;
+  const a=c?c.a:free,b=c?c.b:[(map.devices.find(d=>d.id!==a[0]&&d.ports.some(p=>!at(d.id,p)))||map.devices.find(d=>d.id!==a[0])||map.devices[0]).id];
+  $('aDev').value=a[0];$('bDev').value=b[0];fillPorts('a',a[1]);fillPorts('b',b[1]);
+  let n=1;while(map.cables.some(x=>x.label==='C-'+String(n).padStart(2,'0')))n++;
+  $('cLabel').value=c?c.label:'C-'+String(n).padStart(2,'0');$('cColor').value=c?c.color:'blue';$('cNote').value=c?c.note:'';$('cableDlg').showModal()}
+$('aDev').onchange=()=>fillPorts('a');$('bDev').onchange=()=>fillPorts('b');
+$('cableForm').onsubmit=e=>{e.preventDefault();
+  const label=$('cLabel').value.trim(),a=[$('aDev').value,$('aPort').value],b=[$('bDev').value,$('bPort').value],err=t=>$('cErr').textContent=t;
+  if(!label)return err('Enter the label written on the cable.');
+  if(map.cables.some(c=>c!==editing&&c.label.toLowerCase()===label.toLowerCase()))return err(`${label} is already used. Give each cable its own label.`);
+  if(!a[1]||!b[1])return err('That device has no free port. Choose another device.');
+  if(a[0]===b[0])return err('Choose two different devices.');
+  const data={label,a,b,color:$('cColor').value,note:$('cNote').value.trim()};let id;
+  if(editing){const moved=JSON.stringify([editing.a,editing.b])!==JSON.stringify([a,b]);Object.assign(editing,data);if(moved)editing.checked=false;id=editing.id}
+  else{id=uid();map.cables.push({id,...data,checked:false})}
+  store();$('cableDlg').close();choose({cable:id})};
+
+let editDev=null;
+function deviceForm(d){editDev=d;$('dErr').textContent='';$('devTitle').textContent=d?'Edit device':'Add a device';$('dName').value=d?d.name:'';$('dModel').value=d?d.model:'';$('dPlace').value=d?d.place:'rack';$('dCount').value=1;$('countField').hidden=!!d;$('devDlg').showModal()}
+$('addDevice').onclick=()=>deviceForm(null);
+$('devForm').onsubmit=e=>{e.preventDefault();const name=$('dName').value.trim(),n=Number($('dCount').value),err=t=>$('dErr').textContent=t;
+  if(!name)return err('Enter a name for the device.');
+  if(map.devices.some(d=>d!==editDev&&d.name.toLowerCase()===name.toLowerCase()))return err(`${name} is already on the map. Choose another name.`);
+  if(!editDev&&(!Number.isInteger(n)||n<1||n>48))return err('Enter a number of ports from 1 to 48.');
+  const data={name,model:$('dModel').value.trim()||'Network device',place:$('dPlace').value};let id;
+  if(editDev){Object.assign(editDev,data);id=editDev.id}else{id=uid();map.devices.push({id,...data,ports:range(n,i=>'Port '+i)})}
+  store();$('devDlg').close();choose({device:id})};
+
+$('q').oninput=()=>{const q=$('q').value.trim().toLowerCase(),r=$('results');if(!q){r.hidden=true;r.innerHTML='';return}
+  const ds=map.devices.filter(d=>(d.name+' '+d.model).toLowerCase().includes(q)).map(d=>`<li><button data-dev="${esc(d.id)}"><b>${esc(d.name)}</b>, ${esc(d.model)}</button></li>`);
+  const cs=map.cables.filter(c=>[c.label,endName(c.a),endName(c.b),c.note,c.color].join(' ').toLowerCase().includes(q)).map(c=>`<li><button data-cable="${esc(c.id)}"><b>${esc(c.label)}</b>, ${esc(endName(c.a))} to ${esc(endName(c.b))}</button></li>`);
+  r.innerHTML=[...ds,...cs].join('')||'<li>Nothing matches. Try a device name, a port or a cable label.</li>';r.hidden=false};
+$('results').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('q').value='';$('results').hidden=true;choose(b.dataset.dev?{device:b.dataset.dev}:{cable:b.dataset.cable});if(!matchMedia('(max-width:859px)').matches)document.querySelector('.port.on')?.scrollIntoView({block:'center'})};
+
+$('save').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(map,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='rack-map.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;let m=null;try{m=JSON.parse(await f.text())}catch{}$('file').value='';
+  if(!valid(m)){$('fileMsg').textContent='That file is not a Rack Map copy. Choose the rack-map.json file you saved.';return}
+  $('fileMsg').textContent='';ask('Replace the current map with this copy?','Replace map',()=>{map=m;store();choose(null)})};
+$('reset').onclick=()=>ask('Reset the map to the original lab? Your changes will be lost.','Reset map',()=>{map=seed();store();choose(null)});
+new ResizeObserver(draw).observe($('stage'));
+render();
+</script>
+</body>
+</html>
