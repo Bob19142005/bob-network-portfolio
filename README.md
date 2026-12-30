@@ -35,6 +35,19 @@ A 5-minute introduction: who I am, my physical Cisco homelab and the commands I 
 
 ---
 
+## 🎬 Lab Videos
+
+Two labs filmed on my own Cisco equipment. Each one has a page with the topology, the commands and the tests.
+
+| CCNA home lab | Employee onboarding |
+|:---:|:---:|
+| [![CCNA home lab video](images/ccna-home-lab-thumbnail.jpg)](https://bob19142005.github.io/bob-network-portfolio/video/ccna-home-lab.mp4) | [![Employee onboarding video](images/employee-onboarding-thumbnail.jpg)](https://bob19142005.github.io/bob-network-portfolio/video/employee-onboarding.mp4) |
+| VLANs, router-on-a-stick and OSPF on 2 routers and 2 switches, with a real trunk error to fix. | "Permission denied": is it the network or the account? SSH, an access list, a Bash script and Linux groups. |
+| ▶️ [Watch (3:07)](https://bob19142005.github.io/bob-network-portfolio/video/ccna-home-lab.mp4) | ▶️ [Watch (2:41)](https://bob19142005.github.io/bob-network-portfolio/video/employee-onboarding.mp4) |
+| 📄 [Read the lab](labs/ccna-home-lab/README.md) | 📄 [Read the lab](labs/employee-onboarding/README.md) |
+
+---
+
 ## 🖧 My Cisco Homelab
 
 Rather than working only in simulators, I configure, test and troubleshoot on real Cisco hardware.
@@ -67,18 +80,22 @@ Rather than working only in simulators, I configure, test and troubleshoot on re
 | 08 | **NVMe 1 TB Drive Installation** | Installed an NVMe drive, checked detection in BIOS/UEFI, then initialized, formatted and tested the volume | NVMe, Disk Management | [Lab](https://github.com/Bob19142005/INF1092-201-26E-01/tree/main/5.NVMe/300159437) |
 | 09 | **HP ProLiant DL360 G6 Preparation** | Created a bootable Ubuntu USB drive with Rufus and connected the server's power and VGA cabling | Rufus, HP ProLiant | [Lab](https://github.com/Bob19142005/INF1092-201-26E-01/tree/main/3.IaC/300159437) |
 | 10 | **Git & GitHub Basics** | First shared repository with a classmate: commits, pushes and collaboration | Git, GitHub | [Repo](https://github.com/Bob19142005/HelloGit) |
+| 11 | **CCNA Home Lab** | Two sites on physical Cisco equipment: VLANs, trunks, router-on-a-stick and OSPF | Cisco IOS, Catalyst 3750 | [Lab](labs/ccna-home-lab/README.md) |
+| 12 | **Employee Onboarding** | Diagnosed an SSH access problem, created the account with a Bash script, limited access with an ACL and Linux groups | Cisco 1921, Ubuntu, Bash | [Lab](labs/employee-onboarding/README.md) |
 
 ### 🚧 Homelab roadmap
 
 | Lab | Topics | Status |
 |---|---|---|
 | Cisco homelab setup | Cisco IOS, CLI, console | 🚧 In progress |
-| VLANs & 802.1Q trunking | VLAN, trunk links | 📅 Planned |
-| Inter-VLAN routing | Router-on-a-stick | 📅 Planned |
+| VLANs & 802.1Q trunking | VLAN, trunk links | ✅ [Documented](labs/ccna-home-lab/README.md) |
+| Inter-VLAN routing | Router-on-a-stick | ✅ [Documented](labs/ccna-home-lab/README.md) |
 | Spanning Tree & EtherChannel | STP, LACP, PAgP | 📅 Planned |
-| Static & OSPF routing | Routing table, OSPF neighbours | 📅 Planned |
+| OSPF routing | Routing table, OSPF neighbours | ✅ [Documented](labs/ccna-home-lab/README.md) |
+| Static routing | Routing table | 📅 Planned |
 | DHCP and NAT / PAT | Network services, address translation | 📅 Planned |
-| ACLs & device security | ACL, SSH, port security | 📅 Planned |
+| ACLs & SSH | Extended ACL, SSH access | ✅ [Documented](labs/employee-onboarding/README.md) |
+| Device security | Port security | 📅 Planned |
 | **Final: enterprise network** | All of the above combined | 📅 Planned |
 
 ---
@@ -128,8 +145,9 @@ bob-network-portfolio/
 ├── index.html      # Portfolio page
 ├── css/style.css   # Styles
 ├── js/script.js    # Menu and scroll animations
-├── images/         # Homelab photo
-└── video/          # Introduction video
+├── images/         # Photos, thumbnails and diagrams
+├── labs/           # One page per filmed lab
+└── video/          # Introduction and lab videos
 ```
 
 ---
